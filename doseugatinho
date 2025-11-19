@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Surpresa</title>
+
+    <style>
+        body {
+            background: #0d63ff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        img {
+            width: 92%;
+            max-width: 420px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* TEXTO COM ANIMAÇÃO */
+        p {
+            font-size: 24px;
+            font-weight: bold;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 15px;
+            animation: glow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 5px #ffffff55, 0 0 10px #ffffff33;
+            }
+            50% {
+                text-shadow: 0 0 12px #ffffffaa, 0 0 20px #ffffff77, 0 0 30px #ffffff55;
+            }
+            100% {
+                text-shadow: 0 0 5px #ffffff55, 0 0 10px #ffffff33;
+            }
+        }
+
+        a {
+            display: block;
+            margin-top: 30px;
+            font-size: 22px;
+            color: yellow;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* corações caindo */
+        .heart {
+            position: fixed;
+            top: -50px;
+            font-size: 28px;
+            color: red;
+            animation: fall linear infinite;
+            opacity: 0.9;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); }
+            100% { transform: translateY(120vh) rotate(360deg); }
+        }
+
+        @media(max-width: 480px) {
+            p {
+                font-size: 20px;
+            }
+            a {
+                font-size: 20px;
+            }
+            img {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <img src= https://cdn.discordapp.com/attachments/739503025693130846/1440491876326309968/E7DAFE92-F626-4BF8-A304-AFC5E6D2D73C.jpg?ex=691e5a1a&is=691d089a&hm=10fdac194d8b51d01172b432acb123d87c1f7526ba85e3fc86461886a57fe2be alt="Foto">
+
+        <p>minha princesa fiz essa pequena surpresa, para tentar deixar seu dia melhor</p>
+
+        <a href="https://www.canva.com/design/DAG5GGxV5is/C-32CK5VQp-4uIKbEV7Kaw/edit?utm_content=DAG5GGxV5is&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">
+            Clique aqui para ver os slides
+        </a>
+
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
